@@ -174,7 +174,7 @@ function renderNext(){
   if (next){
     const d = new Date(next.date.replace(/\//g, '-') + 'T00:00:00');
     const days = Math.round((d - today) / 86400000);
-    const tbd = !next.opponent || next.opponent === '未定';
+    const tbd = !next.opponent || next.opponent.startsWith('未定');
     const last = tbd ? null : MATCHES.filter(m => m.opponent === next.opponent).sort((a, b) => b.date.localeCompare(a.date))[0];
     h += '<div class="lab">次の代表戦</div>' +
       '<div class="vs">' + (tbd ? esc(next.competition || '国際Aマッチデー') : '<b class="nw">' + flg('日本', 'lg') + '日本</b><span>vs</span><b class="nw">' + flg(next.opponent, 'lg') + esc(next.opponent) + '</b>') + '</div>' +
