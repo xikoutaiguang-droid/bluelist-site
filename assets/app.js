@@ -17,7 +17,7 @@ const flg = (n, c) => { const k = (DB.flags || {})[n]; return k ? '<img class="f
     p.apps.forEach(x => { const m = M[x.matchId]; x.date = m.date; x.opponent = m.opponent; x.activityId = m.activityId; });
   });
 })();
-const AFF = {"rakuten_id": "564560c3.27ea07d7.564560c4.e8fc6b4c", "amazon_tag": "", "dazn_url": "", "unext_url": "", "abema_url": "https://px.a8.net/svt/ejp?a8mat=4BENDO+D8WANE+4EKC+5YJRM", "prime_url": "", "xebio_url": "https://px.a8.net/svt/ejp?a8mat=4BENDO+E4G9PM+4ABU+5YJRM", "dmm_dazn_url": "https://h.accesstrade.net/sp/cc?rk=0100ph2900p1cq", "wowow_url": "https://h.accesstrade.net/sp/cc?rk=0100pjmj00p1cq", "wowow_px": "https://h.accesstrade.net/sp/rr?rk=0100pjmj00p1cq", "tokup_url": "https://px.a8.net/svt/ejp?a8mat=4BEO5S+4KBQ22+43U8+BWVTE", "wifi_charge_url": "https://px.a8.net/svt/ejp?a8mat=4BEO5S+4FK97U+57X0+5YRHE", "wifi_rental_url": "https://px.a8.net/svt/ejp?a8mat=4BEO5S+4LIL9M+2JMM+TRVYQ", "skyperfectv_url": "https://px.a8.net/svt/ejp?a8mat=4BGAV3+325A0A+461Y+6D4GI", "dmm_books_deep": "https://px.a8.net/svt/ejp?a8mat=4BGAV1+G535II+6HW+3YVLR6&a8ejpredirect=", "audible_url": "https://px.a8.net/svt/ejp?a8mat=4BGAV1+G3AUP6+5TB0+5Z6WY", "fujisan_deep": "https://px.a8.net/svt/ejp?a8mat=4BGAV1+GE0NL6+13X8+BW8O2&a8ejpredirect=", "wifi_abroad_url": "https://px.a8.net/svt/ejp?a8mat=4BEO5S+4HCK16+2W74+5YZ76"};
+const AFF = {"rakuten_id": "564560c3.27ea07d7.564560c4.e8fc6b4c", "amazon_tag": "", "dazn_url": "", "unext_url": "", "abema_url": "https://px.a8.net/svt/ejp?a8mat=4BENDO+D8WANE+4EKC+5YJRM", "prime_url": "", "xebio_url": "https://px.a8.net/svt/ejp?a8mat=4BENDO+E4G9PM+4ABU+61JSI", "dmm_dazn_url": "https://h.accesstrade.net/sp/cc?rk=0100ph2900p1cq", "wowow_url": "https://h.accesstrade.net/sp/cc?rk=0100pjmj00p1cq", "wowow_px": "https://h.accesstrade.net/sp/rr?rk=0100pjmj00p1cq", "tokup_url": "https://px.a8.net/svt/ejp?a8mat=4BEO5S+4KBQ22+43U8+BWVTE", "wifi_charge_url": "https://px.a8.net/svt/ejp?a8mat=4BEO5S+4FK97U+57X0+5YRHE", "wifi_rental_url": "https://px.a8.net/svt/ejp?a8mat=4BEO5S+4LIL9M+2JMM+TRVYQ", "skyperfectv_url": "https://px.a8.net/svt/ejp?a8mat=4BGAV3+325A0A+461Y+6D4GI", "dmm_books_deep": "https://px.a8.net/svt/ejp?a8mat=4BGAV1+G535II+6HW+3YVLR6&a8ejpredirect=", "audible_url": "https://px.a8.net/svt/ejp?a8mat=4BGAV1+G3AUP6+5TB0+5Z6WY", "fujisan_deep": "https://px.a8.net/svt/ejp?a8mat=4BGAV1+GE0NL6+13X8+BW8O2&a8ejpredirect=", "wifi_abroad_url": "https://px.a8.net/svt/ejp?a8mat=4BEO5S+4HCK16+2W74+5YZ76"};
 const SLUGS = DB.slugs || {p:{}, m:{}, a:{}};
 const OPP_SLUG = (DB.slugs && DB.slugs.o) || {};
 const TEAM = 'JPN';
@@ -293,11 +293,11 @@ const daznUrl = () => AFF.dazn_url || 'https://www.dazn.com/ja-JP/welcome';
 /* 次の代表戦の配信サービスに合わせた「観る」ボタン（配信がなければ出さない） */
 function watchBtn(bc){
   if (!bc) return '';
-  const svc = [['U-NEXT', AFF.unext_url || 'https://video.unext.jp/'], ['DAZN', daznUrl()], ['ABEMA', AFF.abema_url || 'https://abema.tv/'], ['Prime Video', AFF.prime_url || 'https://www.amazon.co.jp/primevideo']]
+  const svc = [['U-NEXT', AFF.unext_url || 'https://video.unext.jp/'], ['DAZN', daznUrl()], ['ABEMA', 'https://abema.tv/'], ['Prime Video', AFF.prime_url || 'https://www.amazon.co.jp/primevideo']]
     .find(([k]) => bc.includes(k));
   return svc ? '<a class="btn watch" href="' + esc(svc[1]) + '" target="_blank" rel="sponsored noopener">▶ ' + esc(svc[0]) + 'で観る<span class="pr">PR</span></a>' : '';
 }
-const WATCH_SV = [['U-NEXT', 'unext_url', 'https://video.unext.jp/'], ['TVer', '', 'https://tver.jp/'], ['DAZN', 'dazn_url', 'https://www.dazn.com/ja-JP/welcome'], ['ABEMA', 'abema_url', 'https://abema.tv/'], ['Prime Video', 'prime_url', 'https://www.amazon.co.jp/primevideo']];
+const WATCH_SV = [['U-NEXT', 'unext_url', 'https://video.unext.jp/'], ['TVer', '', 'https://tver.jp/'], ['DAZN', 'dazn_url', 'https://www.dazn.com/ja-JP/welcome'], ['ABEMA', '', 'https://abema.tv/'], ['Prime Video', 'prime_url', 'https://www.amazon.co.jp/primevideo']];
 function watchBtns(bc){
   // 中継情報に名前が出てくる配信サービスだけ。広告リンクのときだけ PR を付ける
   const hit = WATCH_SV.filter(s => bc && bc.includes(s[0]));
@@ -309,7 +309,7 @@ function watchBtns(bc){
 }
 const extLink = (href, label, cls) => '<a class="' + (cls || '') + '" href="' + esc(href) + '" target="_blank" rel="sponsored noopener">' + label + '</a>';
 function shopBlock(q, title){
-  return '<div class="shop"><div class="btns">' + extLink(rakutenUrl(q), '楽天市場で探す', 'main') + extLink(amazonUrl(q), 'Amazonで探す') + (AFF.xebio_url ? extLink(AFF.xebio_url, 'ゼビオ公式通販') : '') + '</div>' +
+  return '<div class="shop"><div class="btns">' + extLink(rakutenUrl(q), '楽天市場で探す', 'main') + extLink(amazonUrl(q), 'Amazonで探す') + (AFF.xebio_url ? extLink(AFF.xebio_url, 'ゼビオ公式通販') + '<img src="https://www16.a8.net/0.gif?a8mat=4BENDO+E4G9PM+4ABU+61JSI" width="1" height="1" alt="" style="border:0;position:absolute">' : '') + '</div>' +
     '<p>コピー品に注意。公式ストアか正規販売店の商品を選んでください。</p></div>';
 }
 /* グッズ一覧（appearances/goods.json：一番くじ・お菓子など小さなものまで） */
